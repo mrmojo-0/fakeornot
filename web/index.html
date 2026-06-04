@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fake or Not: Geometry Forensics</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #f4f6f8;
+        color: #1d252c;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 32px 20px 48px;
+      }
+      h1 {
+        margin: 0 0 24px;
+        font-size: 28px;
+        letter-spacing: 0;
+      }
+      form,
+      .result,
+      .json {
+        background: #ffffff;
+        border: 1px solid #d8dee6;
+        border-radius: 8px;
+        padding: 18px;
+      }
+      form {
+        display: grid;
+        grid-template-columns: minmax(260px, 1fr) auto;
+        gap: 14px;
+        align-items: end;
+      }
+      .consumer-form .primary-action {
+        min-width: 150px;
+        min-height: 46px;
+      }
+      .advanced-controls {
+        grid-column: 1 / -1;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 12px;
+      }
+      .advanced-controls summary,
+      .technical-result summary {
+        cursor: pointer;
+        color: #334155;
+        font-size: 13px;
+        font-weight: 800;
+      }
+      .advanced-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+        align-items: end;
+        margin-top: 14px;
+      }
+      .full-row {
+        grid-column: 1 / -1;
+      }
+      label {
+        display: grid;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 650;
+      }
+      input,
+      select,
+      button {
+        font: inherit;
+        min-height: 38px;
+      }
+      input[type="file"] {
+        max-width: 100%;
+      }
+      button {
+        border: 0;
+        border-radius: 6px;
+        background: #0f766e;
+        color: white;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .modules {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+        min-height: 38px;
+      }
+      .modules label {
+        display: inline-flex;
+        grid-template-columns: none;
+        gap: 6px;
+        align-items: center;
+        font-weight: 500;
+      }
+      .mask-studio {
+        border: 1px solid #d8dee6;
+        border-radius: 8px;
+        padding: 14px;
+        background: #f8fafc;
+      }
+      .mask-studio h2 {
+        margin: 0;
+        font-size: 16px;
+      }
+      .mask-studio p {
+        max-width: 820px;
+        margin: 6px 0 0;
+        color: #46515c;
+        font-size: 13px;
+      }
+      .mask-toolbar {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-top: 12px;
+      }
+      .tool-button {
+        min-height: 34px;
+        padding: 0 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        background: #fff;
+        color: #1d252c;
+      }
+      .tool-button.active {
+        border-color: #0f766e;
+        background: #ccfbf1;
+      }
+      .mask-canvas-wrap {
+        margin-top: 12px;
+        max-height: 680px;
+        overflow: auto;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        background: #111827;
+      }
+      #maskCanvas {
+        display: block;
+        width: min(100%, 768px);
+        height: auto;
+        cursor: crosshair;
+        touch-action: none;
+      }
+      .mask-legend {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+        color: #46515c;
+        font-size: 12px;
+      }
+      .legend-chip {
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .legend-swatch {
+        width: 14px;
+        height: 14px;
+        border-radius: 3px;
+      }
+      .result {
+        margin-top: 18px;
+      }
+      .verdict-panel {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 18px;
+        align-items: center;
+        border: 1px solid #d8dee6;
+        border-radius: 8px;
+        padding: 18px;
+        background: #f8fafc;
+      }
+      .verdict-panel.likely_fake {
+        border-color: #fecaca;
+        background: #fff1f2;
+      }
+      .verdict-panel.likely_real {
+        border-color: #bbf7d0;
+        background: #f0fdf4;
+      }
+      .verdict-panel.uncertain {
+        border-color: #fde68a;
+        background: #fffbeb;
+      }
+      .eyebrow {
+        color: #64748b;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .verdict-panel h2 {
+        margin: 0;
+        font-size: 34px;
+        letter-spacing: 0;
+      }
+      .verdict-panel p {
+        max-width: 760px;
+        margin: 8px 0 0;
+        color: #334155;
+        font-size: 15px;
+      }
+      .score-box {
+        min-width: 154px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.78);
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        padding: 14px;
+        text-align: right;
+      }
+      .score-box strong {
+        display: block;
+        font-size: 32px;
+        line-height: 1;
+      }
+      .score-box span {
+        color: #475569;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .score-pill {
+        display: inline-flex;
+        align-items: center;
+        min-height: 32px;
+        padding: 0 10px;
+        border-radius: 6px;
+        background: #edf2f7;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .kpi-grid,
+      .reason-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 12px;
+        margin-top: 14px;
+      }
+      .technical-result {
+        margin-top: 18px;
+        border: 1px solid #d8dee6;
+        border-radius: 8px;
+        padding: 14px;
+        background: #fff;
+      }
+      .kpi,
+      .reason-card {
+        border: 1px solid #d8dee6;
+        border-radius: 8px;
+        padding: 14px;
+        background: #fff;
+      }
+      .kpi strong {
+        display: block;
+        font-size: 22px;
+      }
+      .kpi span,
+      .reason-card span {
+        color: #64748b;
+        font-size: 12px;
+        font-weight: 750;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .reason-card p {
+        margin: 8px 0 0;
+        color: #334155;
+      }
+      .section-title {
+        margin: 22px 0 0;
+        font-size: 18px;
+      }
+      .module-grid,
+      .visual-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 14px;
+        margin-top: 16px;
+      }
+      .module-card,
+      figure {
+        border: 1px solid #d8dee6;
+        border-radius: 8px;
+        margin: 0;
+        overflow: hidden;
+        background: #fff;
+      }
+      .module-card {
+        padding: 14px;
+      }
+      .module-card h3,
+      figure figcaption {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 760;
+      }
+      .module-card .meta {
+        display: grid;
+        gap: 6px;
+        margin-top: 10px;
+        font-size: 13px;
+        color: #46515c;
+      }
+      .status-ok {
+        color: #087443;
+      }
+      .status-warn {
+        color: #9a5b00;
+      }
+      .status-missing {
+        color: #9f1239;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 14px;
+      }
+      th,
+      td {
+        padding: 9px 8px;
+        border-bottom: 1px solid #e5e2da;
+        text-align: left;
+        font-size: 14px;
+      }
+      figure img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: contain;
+        background: #111827;
+      }
+      figure figcaption {
+        padding: 10px 12px;
+        border-top: 1px solid #d8dee6;
+      }
+      .visual-hint {
+        margin: 6px 0 0;
+        color: #475569;
+        font-size: 12px;
+        line-height: 1.4;
+      }
+      .notes {
+        margin: 10px 0 0;
+        padding-left: 18px;
+        color: #46515c;
+        font-size: 13px;
+      }
+      details.json {
+        margin-top: 18px;
+      }
+      details.json summary {
+        cursor: pointer;
+        font-weight: 800;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 720px) {
+        .verdict-panel {
+          grid-template-columns: 1fr;
+        }
+        .score-box {
+          text-align: left;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Fake or Not: геометрическая экспертиза</h1>
+      <form id="form" class="consumer-form">
+        <label>Изображение <input required type="file" name="image" accept="image/*" /></label>
+        <button class="primary-action" type="submit">Проверить</button>
+        <details class="advanced-controls">
+          <summary>Технические настройки</summary>
+          <div class="advanced-grid">
+        <label>Категория
+          <select name="category">
+            <option value="combined">combined</option>
+            <option value="indoor">indoor</option>
+            <option value="outdoor">outdoor</option>
+          </select>
+        </label>
+        <label>Устройство
+          <select name="device">
+            <option value="auto">auto</option>
+            <option value="cpu">cpu</option>
+            <option value="mps">mps</option>
+            <option value="cuda">cuda</option>
+          </select>
+        </label>
+        <label>Детектор линий
+          <select name="line_extractor">
+            <option value="auto">auto</option>
+            <option value="opencv">opencv</option>
+            <option value="deeplsd">deeplsd</option>
+          </select>
+        </label>
+        <label>Маска тени <input type="file" name="shadow_mask" accept="image/*" /></label>
+        <label>Маска объекта <input type="file" name="object_mask" accept="image/*" /></label>
+        <label>Авто-маски
+          <select name="auto_masks">
+            <option value="ssisv2">SSISv2 auto</option>
+            <option value="none">none</option>
+          </select>
+        </label>
+        <div class="full-row">
+          <div class="modules">
+            <label><input type="checkbox" name="module" value="prequalifier" checked />База</label>
+            <label><input type="checkbox" name="module" value="vanishing_point" checked />Точка схода</label>
+            <label><input type="checkbox" name="module" value="line_segment" checked />Линии</label>
+            <label><input type="checkbox" name="module" value="perspective_fields" checked />Перспектива</label>
+            <label><input type="checkbox" name="module" value="object_shadow" checked />Объект-тень</label>
+            <label><input type="checkbox" name="module" value="lighting_geometry" />Свет (эксп.)</label>
+          </div>
+        </div>
+          </div>
+        <section class="mask-studio full-row" id="maskStudio" hidden>
+          <h2>Разметка object-shadow</h2>
+          <p>Для третьего модуля из статьи нужны две маски: объект, который отбрасывает тень, и сама тень. Если файлы масок не выбраны выше, эти нарисованные маски будут отправлены автоматически.</p>
+          <div class="mask-toolbar">
+            <button class="tool-button active" type="button" data-mask-tool="object">Объект</button>
+            <button class="tool-button" type="button" data-mask-tool="shadow">Тень</button>
+            <button class="tool-button" type="button" data-mask-tool="erase">Ластик</button>
+            <label>Кисть
+              <input id="brushSize" type="range" min="4" max="90" value="32" />
+            </label>
+            <button class="tool-button" type="button" id="clearObjectMask">Очистить объект</button>
+            <button class="tool-button" type="button" id="clearShadowMask">Очистить тень</button>
+          </div>
+          <div class="mask-legend">
+            <span class="legend-chip"><span class="legend-swatch" style="background: rgba(59,130,246,.8)"></span>объект</span>
+            <span class="legend-chip"><span class="legend-swatch" style="background: rgba(239,68,68,.8)"></span>тень</span>
+          </div>
+          <div class="mask-canvas-wrap">
+            <canvas id="maskCanvas"></canvas>
+          </div>
+        </section>
+        </details>
+      </form>
+      <section class="result" id="result" hidden></section>
+      <details class="json" id="json" hidden><summary>Технический JSON</summary><pre></pre></details>
+    </main>
+    <script>
+      const form = document.getElementById("form");
+      const resultEl = document.getElementById("result");
+      const jsonEl = document.getElementById("json");
+      const debugMode = new URLSearchParams(window.location.search).get("debug") === "1";
+      const imageInput = form.querySelector("input[name=image]");
+      const shadowMaskInput = form.querySelector("input[name=shadow_mask]");
+      const objectMaskInput = form.querySelector("input[name=object_mask]");
+      const maskStudio = document.getElementById("maskStudio");
+      const maskCanvas = document.getElementById("maskCanvas");
+      const maskCtx = maskCanvas.getContext("2d");
+      const objectMaskCanvas = document.createElement("canvas");
+      const shadowMaskCanvas = document.createElement("canvas");
+      const objectMaskCtx = objectMaskCanvas.getContext("2d");
+      const shadowMaskCtx = shadowMaskCanvas.getContext("2d");
+      const brushSize = document.getElementById("brushSize");
+      let maskImage = null;
+      let maskTool = "object";
+      let drawingMask = false;
+      let lastMaskPoint = null;
+      document.querySelector(".advanced-controls").hidden = !debugMode;
+      const overlayLabels = {
+        "input.jpg": "Исходное изображение",
+        "vanishing_point.png": "Точка схода и сходимость линий",
+        "physical_geometry.png": "Комната, свет и тень",
+        "lines.png": "Найденные прямые и контуры",
+        "line_saliency.png": "Какие линии повлияли на verdict",
+        "line_mask.png": "Маска прямых линий",
+        "perspective_fields.png": "Карта перспективы",
+        "perspective_latitude.png": "Карта наклона/широты",
+        "perspective_gravity.png": "Поле направления гравитации",
+        "perspective_gradcam.png": "Grad-CAM перспективы",
+        "lighting_source.png": "Найденный яркий источник",
+        "lighting_vectors.png": "Проверка направления света",
+        "lighting_alignment.png": "Карта согласия света",
+        "object_shadow_masks.png": "Маски объекта и тени",
+        "object_shadow_gradcam.png": "Grad-CAM объекта и тени",
+      };
+      const overlayHints = {
+        "input.jpg": "Оригинал, который проверяли.",
+        "vanishing_point.png": "Синие линии согласуются с одной точкой схода; оранжевые линии комнаты выбиваются и ломают перспективу.",
+        "physical_geometry.png": "Главный слой объяснения. Эти сплошные отрезки с белыми точками - проверенные видимые участки линий. Синие линии комнаты сходятся к одной точке; оранжевые выбиваются. Желтые линии означают слабый обзор без строгого вывода. Голубые - резкие границы света и тени. Если исходник был скриншотом, Желтая рамка показывает проверяемую область. Волосы, ткань, мятые складки и мягкие контуры не должны попадать в доказательства.",
+        "lines.png": "Все прямые сегменты, переданные в line-segment classifier из статьи.",
+        "line_saliency.png": "Краснее и толще - линия сильнее влияла на класс AI/fake по градиентной чувствительности модели.",
+        "line_mask.png": "Белые участки показывают, где модель видит прямолинейную геометрию.",
+        "perspective_fields.png": "Цветная карта показывает оценку направления камеры и геометрии сцены.",
+        "perspective_latitude.png": "Эта карта помогает искать сбои перспективы и вертикалей.",
+        "perspective_gravity.png": "Стрелочное поле показывает оцененное направление гравитации.",
+        "perspective_gradcam.png": "Grad-CAM показывает зоны карты перспективы, которые больше всего повлияли на решение ResNet-классификатора.",
+        "lighting_source.png": "Экспериментальная эвристика, не часть метода из статьи.",
+        "lighting_vectors.png": "Экспериментальная эвристика, не часть метода из статьи.",
+        "lighting_alignment.png": "Экспериментальная эвристика, не часть метода из статьи.",
+        "object_shadow_masks.png": "Эта проверка работает только при наличии масок объекта и тени.",
+        "object_shadow_gradcam.png": "Grad-CAM показывает область пары объект-тень, которая повлияла на object-shadow classifier.",
+      };
+
+      imageInput.addEventListener("change", () => {
+        const file = imageInput.files && imageInput.files[0];
+        if (!file) {
+          maskStudio.hidden = true;
+          return;
+        }
+        if (!debugMode) {
+          maskStudio.hidden = true;
+          return;
+        }
+        const image = new Image();
+        image.onload = () => {
+          maskImage = image;
+          setupMaskCanvases(image.naturalWidth, image.naturalHeight);
+          renderMaskCanvas();
+          maskStudio.hidden = false;
+          URL.revokeObjectURL(image.src);
+        };
+        image.src = URL.createObjectURL(file);
+      });
+
+      document.querySelectorAll("[data-mask-tool]").forEach((button) => {
+        button.addEventListener("click", () => {
+          maskTool = button.dataset.maskTool;
+          document.querySelectorAll("[data-mask-tool]").forEach((item) => item.classList.toggle("active", item === button));
+        });
+      });
+
+      document.getElementById("clearObjectMask").addEventListener("click", () => {
+        clearMask(objectMaskCtx, objectMaskCanvas);
+        renderMaskCanvas();
+      });
+      document.getElementById("clearShadowMask").addEventListener("click", () => {
+        clearMask(shadowMaskCtx, shadowMaskCanvas);
+        renderMaskCanvas();
+      });
+
+      maskCanvas.addEventListener("pointerdown", (event) => {
+        if (!maskImage) return;
+        drawingMask = true;
+        maskCanvas.setPointerCapture(event.pointerId);
+        lastMaskPoint = canvasPoint(event);
+        drawMaskStroke(lastMaskPoint, lastMaskPoint);
+      });
+      maskCanvas.addEventListener("pointermove", (event) => {
+        if (!drawingMask || !maskImage) return;
+        const point = canvasPoint(event);
+        drawMaskStroke(lastMaskPoint || point, point);
+        lastMaskPoint = point;
+      });
+      maskCanvas.addEventListener("pointerup", (event) => {
+        drawingMask = false;
+        lastMaskPoint = null;
+        try {
+          maskCanvas.releasePointerCapture(event.pointerId);
+        } catch (_error) {}
+      });
+      maskCanvas.addEventListener("pointerleave", () => {
+        drawingMask = false;
+        lastMaskPoint = null;
+      });
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const data = new FormData(form);
+        const modules = [...form.querySelectorAll("input[name=module]:checked")].map((item) => item.value).join(",");
+        data.set("modules", modules);
+        if (modules.includes("object_shadow")) {
+          await attachDrawnMasks(data);
+        }
+        resultEl.hidden = false;
+        resultEl.innerHTML = "Анализирую...";
+        jsonEl.hidden = true;
+        const response = await fetch("/analyze", { method: "POST", body: data });
+        const payload = await response.json();
+        render(payload);
+      });
+
+      const initialResult = new URLSearchParams(window.location.search).get("result");
+      if (initialResult) {
+        resultEl.hidden = false;
+        resultEl.innerHTML = "Загружаю результат...";
+        fetch(initialResult)
+          .then((response) => response.json())
+          .then(render)
+          .catch((error) => {
+            resultEl.innerHTML = `Не удалось загрузить результат: ${escapeHtml(error.message)}`;
+          });
+      }
+
+      function render(payload) {
+        const final = payload.final;
+        const verdict = final.user_verdict || fallbackVerdict(final);
+        const rows = requestedModules(payload)
+          .map(([name, module]) => `<tr><td>${escapeHtml(displayModuleName(name))}</td><td>${escapeHtml(statusText(module.status))}</td><td>${escapeHtml(labelText(module.label))}</td><td>${fmt(module.fake_probability)}</td><td>${escapeHtml(confidenceText(module.confidence))}</td></tr>`)
+          .join("");
+        const modules = requestedModules(payload).map(([name, module]) => moduleCard(name, module)).join("");
+        const visuals = collectVisuals(payload).map(visualCard).join("");
+        const reasons = reasonCards("Почему похоже на фейк", verdict.primary_reasons || [], "сигнал AI/fake");
+        const counters = reasonCards("Что спорит с вердиктом", verdict.counter_evidence || [], "сигнал реального фото");
+        const review = reasonCards("Ограничения проверки", verdict.review_notes || [], "важно");
+        const counts = verdict.evidence_counts || { ai: 0, real: 0, uncertain: 0, available: 0 };
+        const visualSection = visuals
+          ? `<h3 class="section-title">Что проверялось на фото</h3><div class="visual-grid">${visuals}</div>`
+          : "";
+        const technicalSection = debugMode
+          ? `
+          <details class="technical-result">
+            <summary>Технические проверки</summary>
+            <div class="kpi-grid">
+              <div class="kpi"><strong>${counts.ai}/${counts.available}</strong><span>проверки за AI/fake</span></div>
+              <div class="kpi"><strong>${counts.real}/${counts.available}</strong><span>проверки за реальное фото</span></div>
+              <div class="kpi"><strong>${escapeHtml(confidenceText(final.confidence))}</strong><span>уверенность</span></div>
+              <div class="kpi"><strong>${escapeHtml(payload.device)}</strong><span>устройство</span></div>
+            </div>
+            <h3 class="section-title">Проверки</h3>
+            <table><thead><tr><th>Модуль</th><th>Статус</th><th>Решение</th><th>p(fake)</th><th>Уверенность</th></tr></thead><tbody>${rows}</tbody></table>
+            <ul class="notes">${(final.explanation || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+            <div class="module-grid">${modules}</div>
+          </details>
+        `
+          : "";
+        resultEl.innerHTML = `
+          <div class="verdict-panel ${escapeHtml(verdict.status || "uncertain")}">
+            <div>
+              <div class="eyebrow">Вердикт</div>
+              <h2>${escapeHtml(verdict.title)}</h2>
+              <p>${escapeHtml(verdict.summary)}</p>
+            </div>
+            <div class="score-box">
+              <strong>${percent(final.fake_probability)}</strong>
+              <span>вероятность фейка</span>
+            </div>
+          </div>
+          ${visualSection}
+          ${reasons}
+          ${counters}
+          ${review}
+          ${technicalSection}
+        `;
+        jsonEl.hidden = !debugMode;
+        if (debugMode) {
+          jsonEl.open = false;
+          jsonEl.querySelector("pre").textContent = JSON.stringify(payload, null, 2);
+        }
+      }
+
+      function fmt(value) {
+        return value === null || value === undefined ? "n/a" : Number(value).toFixed(3);
+      }
+
+      function percent(value) {
+        return value === null || value === undefined ? "n/a" : `${Math.round(Number(value) * 100)}%`;
+      }
+
+      function reasonCards(title, items, label) {
+        if (!items.length) return "";
+        return `
+          <h3 class="section-title">${escapeHtml(title)}</h3>
+          <div class="reason-grid">
+            ${items.map((item) => `<article class="reason-card"><span>${escapeHtml(label)}</span><p>${escapeHtml(item)}</p></article>`).join("")}
+          </div>
+        `;
+      }
+
+      function fallbackVerdict(final) {
+        const label = final.label === "ai" ? "likely_fake" : final.label === "real" ? "likely_real" : "uncertain";
+        return {
+          status: label,
+          title: final.label === "ai" ? "Вероятно AI-фейк" : final.label === "real" ? "Вероятно настоящее фото" : "Неоднозначно",
+          summary: "Геометрические проверки завершены.",
+          evidence_counts: { ai: 0, real: 0, uncertain: 0, available: 0 },
+          primary_reasons: [],
+          counter_evidence: [],
+          review_notes: [],
+        };
+      }
+
+      function requestedModules(payload) {
+        return Object.entries(payload.modules).filter(([name]) => payload.modules_requested.includes(name));
+      }
+
+      function moduleCard(name, module) {
+        const statusClass = module.status === "ok" ? "status-ok" : module.status === "not_requested" ? "" : module.status.includes("missing") ? "status-missing" : "status-warn";
+        const summary = module.feature_summary || {};
+        const metrics = Object.entries(summary)
+          .filter(([, value]) => value !== null && value !== undefined && typeof value !== "object")
+          .slice(0, 10)
+          .map(([key, value]) => `<div>${escapeHtml(metricName(key))}: ${escapeHtml(String(value))}</div>`)
+          .join("");
+        const notes = (module.notes || []).map((item) => `<li>${escapeHtml(noteText(item))}</li>`).join("");
+        return `
+          <article class="module-card">
+            <h3>${escapeHtml(displayModuleName(name))}</h3>
+            <div class="meta">
+              <div class="${statusClass}">статус: ${escapeHtml(statusText(module.status))}</div>
+              <div>решение: ${escapeHtml(labelText(module.label))}</div>
+              <div>p(fake): ${fmt(module.fake_probability)}</div>
+              <div>детектор: ${escapeHtml(module.feature_extractor || "n/a")}</div>
+              ${metrics}
+            </div>
+            ${notes ? `<ul class="notes">${notes}</ul>` : ""}
+          </article>
+        `;
+      }
+
+      function collectVisuals(payload) {
+        const visuals = [];
+        const allowedVisuals = new Set(["physical_geometry.png"]);
+        const inputUrl = pathToUrl(`${payload.output_dir}/input.jpg`);
+        if (inputUrl) {
+          visuals.push({ label: overlayLabels["input.jpg"], hint: overlayHints["input.jpg"], url: inputUrl });
+        }
+        for (const [name, module] of requestedModules(payload)) {
+          for (const url of module.overlay_urls || []) {
+            const fileName = url.split("/").pop();
+            if (!allowedVisuals.has(fileName)) continue;
+            visuals.push({
+              label: overlayLabels[fileName] || fileName,
+              hint: overlayHints[fileName] || "",
+              url,
+            });
+          }
+        }
+        return visuals;
+      }
+
+      function visualCard(item) {
+        return `<figure><img src="${item.url}" alt="${escapeHtml(item.label)}" /><figcaption>${escapeHtml(item.label)}${item.hint ? `<p class="visual-hint">${escapeHtml(item.hint)}</p>` : ""}</figcaption></figure>`;
+      }
+
+      function pathToUrl(path) {
+        return path && path.startsWith("outputs/") ? `/${path}` : null;
+      }
+
+      function displayModuleName(name) {
+        return {
+          vanishing_point: "Точка схода",
+          line_segment: "Геометрия линий",
+          perspective_fields: "Перспектива камеры",
+          object_shadow: "Объект и тень",
+          lighting_geometry: "Свет (эксперимент)",
+          prequalifier: "Базовая модель",
+        }[name] || name;
+      }
+
+      function statusText(status) {
+        return {
+          ok: "готово",
+          no_vanishing_point: "нет устойчивой точки",
+          insufficient_structural_geometry: "нет жёстких линий сцены",
+          missing_masks: "нет масок",
+          missing_mask_extractor: "auto-mask не сработал",
+          low_quality_masks: "маски плохого качества",
+          not_requested: "не запускалось",
+          unavailable: "недоступно",
+          error: "ошибка",
+        }[status] || status;
+      }
+
+      function labelText(label) {
+        return {
+          ai: "AI/fake",
+          real: "похоже реально",
+          uncertain: "неоднозначно",
+          unavailable: "нет результата",
+        }[label] || label;
+      }
+
+      function confidenceText(confidence) {
+        return {
+          high: "высокая",
+          medium: "средняя",
+          low: "низкая",
+          very_low: "очень низкая",
+          none: "нет",
+        }[confidence] || confidence;
+      }
+
+      function metricName(key) {
+        return {
+          extractor: "детектор",
+          num_lines_detected: "найдено линий",
+          num_lines_used: "использовано линий",
+          coordinate_scale: "масштаб координат",
+          source_area_fraction: "доля источника света",
+          median_gradient_alignment: "согласие света",
+          opposite_gradient_fraction: "противоречие света",
+          tensor_shape: "размер тензора",
+          latitude_scale: "масштаб карты",
+          vanishing_point_xy: "точка схода",
+          num_structural_lines: "структурных линий",
+          num_inlier_lines: "сходящихся линий",
+          inlier_ratio: "доля сходящихся",
+          weighted_inlier_ratio: "взвешенная сходимость",
+          median_line_error_fraction: "ошибка схода",
+          intersections_used: "пересечений проверено",
+          context_room_lines: "линий комнаты показано",
+          context_vp_status: "контекст точки схода",
+          context_vp_line_count: "линий для контекста",
+          context_vp_inlier_lines: "примерно сходятся",
+          context_vp_outlier_lines: "не подтверждают точку",
+          context_vp_weighted_agreement: "согласие контуров",
+          context_vp_median_error_fraction: "ошибка контекста",
+          context_vp_candidate_intersections: "контекстных пересечений",
+          context_vp_xy: "контекстная точка схода",
+          mask_quality: "качество масок",
+          object_area_fraction: "доля объекта",
+          shadow_area_fraction: "доля тени",
+          shadow_object_area_ratio: "тень/объект",
+        }[key] || key;
+      }
+
+      function noteText(note) {
+        if (note === "DeepLSD is not installed. Falling back to OpenCV LSD.") {
+          return "DeepLSD не установлен; используется OpenCV LSD.";
+        }
+        if (note.includes("heuristic")) {
+          return "Это эвристическая проверка света, а не полноценная 3D-реконструкция.";
+        }
+        if (note.includes("deform-mask-iou")) {
+          return "SSISv2 работает на CPU: отключена часть ранжирования, которая требует CUDA.";
+        }
+        if (note.includes("auto-mask quality is too low")) {
+          return "SSISv2 нашел маски, но они слишком грубые, поэтому object-shadow вывод не засчитан.";
+        }
+        if (note.includes("Soft fabric, hair, bodies, and wrinkles")) {
+          return "Точка схода не засчитана: складки ткани, волосы, тела и мягкие контуры не являются надежной перспективной геометрией.";
+        }
+        return note;
+      }
+
+      function setupMaskCanvases(width, height) {
+        [maskCanvas, objectMaskCanvas, shadowMaskCanvas].forEach((canvas) => {
+          canvas.width = width;
+          canvas.height = height;
+        });
+        clearMask(objectMaskCtx, objectMaskCanvas);
+        clearMask(shadowMaskCtx, shadowMaskCanvas);
+      }
+
+      function clearMask(ctx, canvas) {
+        ctx.save();
+        ctx.globalCompositeOperation = "source-over";
+        ctx.fillStyle = "#000";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.restore();
+      }
+
+      function canvasPoint(event) {
+        const rect = maskCanvas.getBoundingClientRect();
+        return {
+          x: (event.clientX - rect.left) * (maskCanvas.width / rect.width),
+          y: (event.clientY - rect.top) * (maskCanvas.height / rect.height),
+        };
+      }
+
+      function drawMaskStroke(from, to) {
+        const radius = Number(brushSize.value);
+        const targets = maskTool === "shadow" ? [shadowMaskCtx] : maskTool === "object" ? [objectMaskCtx] : [objectMaskCtx, shadowMaskCtx];
+        for (const ctx of targets) {
+          ctx.save();
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.lineWidth = radius;
+          ctx.strokeStyle = maskTool === "erase" ? "#000" : "#fff";
+          ctx.fillStyle = ctx.strokeStyle;
+          ctx.beginPath();
+          ctx.moveTo(from.x, from.y);
+          ctx.lineTo(to.x, to.y);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(to.x, to.y, radius / 2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        renderMaskCanvas();
+      }
+
+      function renderMaskCanvas() {
+        if (!maskImage) return;
+        maskCtx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
+        maskCtx.drawImage(maskImage, 0, 0, maskCanvas.width, maskCanvas.height);
+        drawColoredMask(objectMaskCanvas, "rgba(59, 130, 246, 0.42)");
+        drawColoredMask(shadowMaskCanvas, "rgba(239, 68, 68, 0.45)");
+      }
+
+      function drawColoredMask(sourceCanvas, color) {
+        const temp = document.createElement("canvas");
+        temp.width = sourceCanvas.width;
+        temp.height = sourceCanvas.height;
+        const tempCtx = temp.getContext("2d");
+        tempCtx.drawImage(sourceCanvas, 0, 0);
+        tempCtx.globalCompositeOperation = "source-in";
+        tempCtx.fillStyle = color;
+        tempCtx.fillRect(0, 0, temp.width, temp.height);
+        maskCtx.drawImage(temp, 0, 0);
+      }
+
+      async function attachDrawnMasks(data) {
+        if (!maskImage) return;
+        const hasObjectFile = objectMaskInput.files && objectMaskInput.files.length > 0;
+        const hasShadowFile = shadowMaskInput.files && shadowMaskInput.files.length > 0;
+        const objectHasPixels = maskHasWhitePixels(objectMaskCanvas);
+        const shadowHasPixels = maskHasWhitePixels(shadowMaskCanvas);
+        if (!hasObjectFile && objectHasPixels) {
+          data.set("object_mask", await canvasBlobFile(objectMaskCanvas, "object_mask.png"));
+        }
+        if (!hasShadowFile && shadowHasPixels) {
+          data.set("shadow_mask", await canvasBlobFile(shadowMaskCanvas, "shadow_mask.png"));
+        }
+      }
+
+      function maskHasWhitePixels(canvas) {
+        const ctx = canvas.getContext("2d");
+        const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        for (let i = 0; i < data.length; i += 4) {
+          if (data[i] > 16 || data[i + 1] > 16 || data[i + 2] > 16) return true;
+        }
+        return false;
+      }
+
+      function canvasBlobFile(canvas, name) {
+        return new Promise((resolve) => {
+          canvas.toBlob((blob) => resolve(new File([blob], name, { type: "image/png" })), "image/png");
+        });
+      }
+
+      function escapeHtml(value) {
+        return String(value)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+      }
+    </script>
+  </body>
+</html>

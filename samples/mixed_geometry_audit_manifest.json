@@ -1,0 +1,96 @@
+{
+  "cases": [
+    {
+      "name": "line_segment_cues_diagram",
+      "image": "assets/line_segment_cues.jpg",
+      "expected_status": "diagram_scene",
+      "expected_physical_geometry_evidence_quality": "none",
+      "max_overlay_room_lines": 0,
+      "max_light_shadow_lines": 0
+    },
+    {
+      "name": "object_shadow_cues_diagram",
+      "image": "assets/object_shadow_cues.jpg",
+      "expected_status": "diagram_scene",
+      "expected_physical_geometry_evidence_quality": "none",
+      "max_overlay_room_lines": 0,
+      "max_light_shadow_lines": 0
+    },
+    {
+      "name": "perspective_field_cues_diagram",
+      "image": "assets/perspective_field_cues.jpg",
+      "expected_status": "diagram_scene",
+      "expected_physical_geometry_evidence_quality": "none",
+      "max_overlay_room_lines": 0,
+      "max_light_shadow_lines": 0
+    },
+    {
+      "name": "teaser_preannotated",
+      "image": "assets/teaser.png",
+      "expected_status": "pre_annotated",
+      "expected_physical_geometry_evidence_quality": "none",
+      "max_overlay_room_lines": 0,
+      "max_light_shadow_lines": 0
+    },
+    {
+      "name": "smoke_room_geometry",
+      "image": "samples/smoke_room.png",
+      "expected_status": "ok_room",
+      "expected_physical_geometry_evidence_quality": "room",
+      "min_overlay_room_lines": 4,
+      "max_light_shadow_lines": 0
+    },
+    {
+      "name": "smoke_shadow_light",
+      "image": "samples/smoke_shadow.png",
+      "expected_status": "ok_light_shadow",
+      "expected_physical_geometry_evidence_quality": "light_shadow",
+      "expected_room_evidence_quality": "none",
+      "min_light_shadow_lines": 2,
+      "max_overlay_room_lines": 0
+    },
+    {
+      "name": "smoke_street_light",
+      "image": "samples/smoke_street.png",
+      "expected_status": "suppressed_foreground_contour",
+      "min_light_shadow_lines": 2,
+      "max_overlay_room_lines": 0
+    },
+    {
+      "name": "telegram_corridor_preannotated",
+      "image": "/Users/emergentor/Library/Containers/ru.keepcoder.Telegram/Data/tmp/telegram-cloud-photo-size-2-5253452071049043099-w.jpg",
+      "optional": true,
+      "expected_status": "pre_annotated",
+      "expected_physical_geometry_evidence_quality": "none",
+      "max_overlay_room_lines": 0,
+      "max_light_shadow_lines": 0
+    },
+    {
+      "name": "telegram_soldiers_preannotated",
+      "image": "/Users/emergentor/Library/Containers/ru.keepcoder.Telegram/Data/tmp/telegram-cloud-photo-size-2-5253452071049043100-w.jpg",
+      "optional": true,
+      "expected_status": "pre_annotated",
+      "expected_physical_geometry_evidence_quality": "none",
+      "max_overlay_room_lines": 0,
+      "max_light_shadow_lines": 0
+    },
+    {
+      "name": "telegram_blocks_preannotated",
+      "image": "/Users/emergentor/Library/Containers/ru.keepcoder.Telegram/Data/tmp/telegram-cloud-photo-size-2-5253452071049043101-w.jpg",
+      "optional": true,
+      "expected_status": "pre_annotated",
+      "expected_physical_geometry_evidence_quality": "none",
+      "max_overlay_room_lines": 0,
+      "max_light_shadow_lines": 0
+    },
+    {
+      "name": "telegram_dragon_preannotated",
+      "image": "/Users/emergentor/Library/Containers/ru.keepcoder.Telegram/Data/tmp/telegram-cloud-photo-size-2-5253452071049043102-w.jpg",
+      "optional": true,
+      "expected_status": "pre_annotated",
+      "expected_physical_geometry_evidence_quality": "none",
+      "max_overlay_room_lines": 0,
+      "max_light_shadow_lines": 0
+    }
+  ]
+}

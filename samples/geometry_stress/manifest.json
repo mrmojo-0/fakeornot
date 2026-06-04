@@ -1,0 +1,822 @@
+{
+  "cases": [
+    {
+      "name": "clean_room",
+      "image": "samples/geometry_stress/clean_room.png",
+      "min_room_lines": 5,
+      "min_long_room_lines": 5,
+      "min_long_overlay_room_lines": 4,
+      "min_light_shadow_lines": 0,
+      "max_light_shadow_lines": 0,
+      "forbidden_regions": []
+    },
+    {
+      "name": "portrait_clutter",
+      "image": "samples/geometry_stress/portrait_clutter.png",
+      "min_room_lines": 2,
+      "min_long_room_lines": 2,
+      "min_light_shadow_lines": 0,
+      "max_light_shadow_lines": 0,
+      "forbidden_regions": [
+        [
+          180,
+          140,
+          725,
+          650
+        ]
+      ]
+    },
+    {
+      "name": "dark_portrait_room",
+      "image": "samples/geometry_stress/dark_portrait_room.png",
+      "min_room_lines": 3,
+      "min_long_room_lines": 3,
+      "min_long_overlay_room_lines": 2,
+      "min_light_shadow_lines": 0,
+      "max_light_shadow_lines": 0,
+      "forbidden_regions": [
+        [
+          165,
+          90,
+          750,
+          650
+        ]
+      ]
+    },
+    {
+      "name": "bed_wrinkles",
+      "image": "samples/geometry_stress/bed_wrinkles.png",
+      "min_room_lines": 3,
+      "min_long_room_lines": 3,
+      "min_long_overlay_room_lines": 3,
+      "min_light_shadow_lines": 0,
+      "max_light_shadow_lines": 0,
+      "forbidden_regions": [
+        [
+          0,
+          300,
+          900,
+          650
+        ],
+        [
+          205,
+          220,
+          680,
+          650
+        ]
+      ]
+    },
+    {
+      "name": "bedside_clutter_portrait_no_room_geometry",
+      "image": "samples/geometry_stress/bedside_clutter_portrait_no_room_geometry.png",
+      "min_room_lines": 0,
+      "max_overlay_room_lines": 0,
+      "min_light_shadow_lines": 0,
+      "max_light_shadow_lines": 0,
+      "forbidden_regions": [
+        [
+          0,
+          0,
+          900,
+          650
+        ]
+      ],
+      "max_overlay_forbidden_fraction": 0.0
+    },
+    {
+      "name": "shadow_blocks",
+      "image": "samples/geometry_stress/shadow_blocks.png",
+      "min_room_lines": 2,
+      "min_long_room_lines": 2,
+      "min_long_overlay_room_lines": 2,
+      "min_light_shadow_lines": 2,
+      "min_long_light_shadow_lines": 2,
+      "min_long_overlay_light_shadow_lines": 2,
+      "forbidden_regions": []
+    },
+    {
+      "name": "window_shadow_room",
+      "image": "samples/geometry_stress/window_shadow_room.png",
+      "min_room_lines": 3,
+      "min_long_room_lines": 3,
+      "min_long_overlay_room_lines": 3,
+      "min_light_shadow_lines": 2,
+      "min_long_light_shadow_lines": 2,
+      "min_long_overlay_light_shadow_lines": 2,
+      "forbidden_regions": []
+    },
+    {
+      "name": "sun_patch_surface",
+      "image": "samples/geometry_stress/sun_patch_surface.png",
+      "min_room_lines": 0,
+      "min_long_room_lines": 0,
+      "min_light_shadow_lines": 2,
+      "min_long_light_shadow_lines": 2,
+      "min_long_overlay_light_shadow_lines": 2,
+      "forbidden_regions": []
+    },
+    {
+      "name": "shadow_only_surface",
+      "image": "samples/geometry_stress/shadow_only_surface.png",
+      "min_room_lines": 0,
+      "min_long_room_lines": 0,
+      "min_light_shadow_lines": 2,
+      "min_long_light_shadow_lines": 2,
+      "min_long_overlay_light_shadow_lines": 2,
+      "forbidden_regions": []
+    },
+    {
+      "name": "texture_noise_room",
+      "image": "samples/geometry_stress/texture_noise_room.png",
+      "min_room_lines": 3,
+      "min_long_room_lines": 3,
+      "min_long_overlay_room_lines": 3,
+      "min_light_shadow_lines": 0,
+      "max_light_shadow_lines": 0,
+      "forbidden_min_line_length": 80,
+      "forbidden_max_line_length": 180,
+      "forbidden_regions": [
+        [
+          230,
+          55,
+          675,
+          280
+        ]
+      ]
+    },
+    {
+      "name": "curtain_folds_room",
+      "image": "samples/geometry_stress/curtain_folds_room.png",
+      "min_room_lines": 3,
+      "min_long_room_lines": 3,
+      "min_long_overlay_room_lines": 3,
+      "min_light_shadow_lines": 0,
+      "max_light_shadow_lines": 0,
+      "forbidden_regions": [
+        [
+          600,
+          0,
+          900,
+          650
+        ]
+      ]
+    },
+    {
+      "name": "portrait_window_room",
+      "image": "samples/geometry_stress/portrait_window_room.png",
+      "min_room_lines": 3,
+      "min_long_room_lines": 3,
+      "min_long_overlay_room_lines": 2,
+      "min_light_shadow_lines": 0,
+      "max_light_shadow_lines": 0,
+      "forbidden_regions": [
+        [
+          180,
+          100,
+          725,
+          650
+        ]
+      ]
+    },
+    {
+      "name": "occluded_room_line_portrait",
+      "image": "samples/geometry_stress/occluded_room_line_portrait.png",
+      "min_room_lines": 4,
+      "min_long_room_lines": 4,
+      "min_overlay_room_lines": 3,
+      "min_long_overlay_room_lines": 3,
+      "min_light_shadow_lines": 0,
+      "max_light_shadow_lines": 0,
+      "forbidden_regions": [
+        [
+          230,
+          90,
+          675,
+          650
+        ]
+      ],
+      "max_overlay_forbidden_fraction": 0.0
+    },
+    {
+      "name": "low_contrast_backlit_portrait_room",
+      "image": "samples/geometry_stress/low_contrast_backlit_portrait_room.png",
+      "min_room_lines": 2,
+      "min_long_room_lines": 2,
+      "min_overlay_room_lines": 2,
+      "min_long_overlay_room_lines": 2,
+      "min_light_shadow_lines": 0,
+      "max_light_shadow_lines": 1,
+      "forbidden_regions": [
+        [
+          110,
+          70,
+          805,
+          900
+        ]
+      ],
+      "max_overlay_forbidden_fraction": 0.0
+    },
+    {
+      "name": "parallel_soft_ceiling_lines_portrait",
+      "image": "samples/geometry_stress/parallel_soft_ceiling_lines_portrait.png",
+      "min_room_lines": 4,
+      "min_long_room_lines": 4,
+      "max_overlay_room_lines": 0,
+      "min_light_shadow_lines": 0,
+      "max_light_shadow_lines": 1,
+      "expected_physical_geometry_evidence_quality": "none",
+      "forbidden_regions": [
+        [
+          210,
+          60,
+          730,
+          900
+        ]
+      ]
+    },
+    {
+      "name": "corner_fan_ceiling_portrait",
+      "image": "samples/geometry_stress/corner_fan_ceiling_portrait.png",
+      "min_room_lines": 4,
+      "min_long_room_lines": 3,
+      "min_overlay_room_lines": 2,
+      "max_overlay_room_lines": 3,
+      "min_long_overlay_room_lines": 2,
+      "min_light_shadow_lines": 0,
+      "max_light_shadow_lines": 0,
+      "expected_room_evidence_quality": "weak",
+      "expected_physical_geometry_evidence_quality": "weak",
+      "forbidden_regions": [
+        [
+          230,
+          80,
+          730,
+          900
+        ],
+        [
+          105,
+          610,
+          835,
+          900
+        ]
+      ],
+      "max_overlay_forbidden_fraction": 0.0,
+      "required_overlay_line_regions": [
+        {
+          "box": [
+            0,
+            160,
+            255,
+            285
+          ],
+          "min_count": 1,
+          "max_count": 1,
+          "min_line_length": 120
+        },
+        {
+          "box": [
+            780,
+            250,
+            895,
+            630
+          ],
+          "min_count": 1,
+          "max_count": 2,
+          "min_line_length": 160
+        }
+      ]
+    },
+    {
+      "name": "side_window_light_portrait",
+      "image": "samples/geometry_stress/side_window_light_portrait.png",
+      "min_room_lines": 0,
+      "max_overlay_room_lines": 1,
+      "min_light_shadow_lines": 2,
+      "min_long_light_shadow_lines": 2,
+      "min_long_overlay_light_shadow_lines": 2,
+      "forbidden_regions": [
+        [
+          120,
+          70,
+          805,
+          900
+        ]
+      ]
+    },
+    {
+      "name": "doorway_backlit_portrait",
+      "image": "samples/geometry_stress/doorway_backlit_portrait.png",
+      "min_room_lines": 3,
+      "min_long_room_lines": 1,
+      "min_light_shadow_lines": 1,
+      "min_long_light_shadow_lines": 1,
+      "forbidden_regions": [
+        [
+          115,
+          85,
+          805,
+          900
+        ]
+      ],
+      "max_overlay_forbidden_fraction": 0.0
+    },
+    {
+      "name": "venetian_blinds_noise_room",
+      "image": "samples/geometry_stress/venetian_blinds_noise_room.png",
+      "min_room_lines": 4,
+      "min_long_room_lines": 4,
+      "min_long_overlay_room_lines": 3,
+      "max_overlay_room_lines": 6,
+      "min_light_shadow_lines": 0,
+      "max_light_shadow_lines": 0,
+      "forbidden_regions": [
+        [
+          103,
+          104,
+          342,
+          344
+        ]
+      ],
+      "forbidden_min_line_length": 90,
+      "max_overlay_forbidden_fraction": 0.25
+    },
+    {
+      "name": "diagonal_sunbeam_wall_portrait",
+      "image": "samples/geometry_stress/diagonal_sunbeam_wall_portrait.png",
+      "min_room_lines": 0,
+      "max_overlay_room_lines": 1,
+      "min_light_shadow_lines": 1,
+      "min_long_light_shadow_lines": 1,
+      "min_long_overlay_light_shadow_lines": 1,
+      "long_light_shadow_line_min_fraction": 0.075,
+      "long_overlay_light_shadow_line_min_fraction": 0.075,
+      "forbidden_regions": [
+        [
+          115,
+          85,
+          805,
+          900
+        ]
+      ]
+    },
+    {
+      "name": "foreground_shadow_only_portrait",
+      "image": "samples/geometry_stress/foreground_shadow_only_portrait.png",
+      "max_overlay_room_lines": 0,
+      "max_light_shadow_lines": 0,
+      "expected_physical_geometry_evidence_quality": "none",
+      "forbidden_regions": [
+        [
+          120,
+          70,
+          800,
+          900
+        ]
+      ],
+      "max_overlay_forbidden_fraction": 0.0
+    },
+    {
+      "name": "hand_nail_jewelry_closeup",
+      "image": "samples/geometry_stress/hand_nail_jewelry_closeup.png",
+      "max_overlay_room_lines": 0,
+      "max_light_shadow_lines": 0,
+      "expected_physical_geometry_evidence_quality": "none",
+      "forbidden_regions": [
+        [
+          0,
+          0,
+          900,
+          900
+        ]
+      ],
+      "max_room_forbidden_fraction": 1.0,
+      "max_overlay_forbidden_fraction": 0.0
+    },
+    {
+      "name": "foreground_phone_card_closeup",
+      "image": "samples/geometry_stress/foreground_phone_card_closeup.png",
+      "max_overlay_room_lines": 0,
+      "max_light_shadow_lines": 0,
+      "expected_physical_geometry_evidence_quality": "none",
+      "forbidden_regions": [
+        [
+          0,
+          0,
+          900,
+          900
+        ]
+      ],
+      "max_room_forbidden_fraction": 1.0,
+      "max_overlay_forbidden_fraction": 0.0
+    },
+    {
+      "name": "eyeglasses_face_closeup",
+      "image": "samples/geometry_stress/eyeglasses_face_closeup.png",
+      "max_overlay_room_lines": 0,
+      "max_light_shadow_lines": 0,
+      "expected_physical_geometry_evidence_quality": "none",
+      "forbidden_regions": [
+        [
+          0,
+          0,
+          900,
+          900
+        ]
+      ],
+      "max_room_forbidden_fraction": 1.0,
+      "max_overlay_forbidden_fraction": 0.0
+    },
+    {
+      "name": "laptop_keyboard_closeup",
+      "image": "samples/geometry_stress/laptop_keyboard_closeup.png",
+      "max_overlay_room_lines": 0,
+      "max_light_shadow_lines": 0,
+      "expected_physical_geometry_evidence_quality": "none",
+      "forbidden_regions": [
+        [
+          0,
+          0,
+          900,
+          650
+        ]
+      ],
+      "max_room_forbidden_fraction": 1.0,
+      "max_overlay_forbidden_fraction": 0.0
+    },
+    {
+      "name": "document_page_closeup",
+      "image": "samples/geometry_stress/document_page_closeup.png",
+      "max_overlay_room_lines": 0,
+      "max_light_shadow_lines": 0,
+      "expected_physical_geometry_evidence_quality": "none",
+      "forbidden_regions": [
+        [
+          0,
+          0,
+          900,
+          650
+        ]
+      ],
+      "max_room_forbidden_fraction": 1.0,
+      "max_overlay_forbidden_fraction": 0.0
+    },
+    {
+      "name": "receipt_barcode_form_closeup",
+      "image": "samples/geometry_stress/receipt_barcode_form_closeup.png",
+      "max_overlay_room_lines": 0,
+      "max_light_shadow_lines": 0,
+      "expected_physical_geometry_evidence_quality": "none",
+      "forbidden_regions": [
+        [
+          0,
+          0,
+          900,
+          650
+        ]
+      ],
+      "max_room_forbidden_fraction": 1.0,
+      "max_overlay_forbidden_fraction": 0.0
+    },
+    {
+      "name": "product_package_label_closeup",
+      "image": "samples/geometry_stress/product_package_label_closeup.png",
+      "max_overlay_room_lines": 0,
+      "max_light_shadow_lines": 0,
+      "expected_physical_geometry_evidence_quality": "none",
+      "forbidden_regions": [
+        [
+          0,
+          0,
+          900,
+          650
+        ]
+      ],
+      "max_room_forbidden_fraction": 1.0,
+      "max_overlay_forbidden_fraction": 0.0
+    },
+    {
+      "name": "car_dashboard_windshield_closeup",
+      "image": "samples/geometry_stress/car_dashboard_windshield_closeup.png",
+      "max_overlay_room_lines": 0,
+      "max_light_shadow_lines": 0,
+      "expected_physical_geometry_evidence_quality": "none",
+      "forbidden_regions": [
+        [
+          0,
+          0,
+          900,
+          650
+        ]
+      ],
+      "max_room_forbidden_fraction": 1.0,
+      "max_overlay_forbidden_fraction": 0.0
+    },
+    {
+      "name": "clothing_zipper_chain_closeup",
+      "image": "samples/geometry_stress/clothing_zipper_chain_closeup.png",
+      "max_overlay_room_lines": 0,
+      "max_light_shadow_lines": 0,
+      "expected_physical_geometry_evidence_quality": "none",
+      "forbidden_regions": [
+        [
+          0,
+          0,
+          900,
+          650
+        ]
+      ],
+      "max_room_forbidden_fraction": 1.0,
+      "max_overlay_forbidden_fraction": 0.0
+    },
+    {
+      "name": "cabinet_shelf_drawer_closeup",
+      "image": "samples/geometry_stress/cabinet_shelf_drawer_closeup.png",
+      "max_overlay_room_lines": 0,
+      "max_light_shadow_lines": 0,
+      "expected_physical_geometry_evidence_quality": "none",
+      "forbidden_regions": [
+        [
+          0,
+          0,
+          900,
+          650
+        ]
+      ],
+      "max_room_forbidden_fraction": 1.0,
+      "max_overlay_forbidden_fraction": 0.0
+    },
+    {
+      "name": "wire_mesh_fence_closeup",
+      "image": "samples/geometry_stress/wire_mesh_fence_closeup.png",
+      "max_overlay_room_lines": 0,
+      "max_light_shadow_lines": 0,
+      "expected_physical_geometry_evidence_quality": "none",
+      "forbidden_regions": [
+        [
+          0,
+          0,
+          900,
+          650
+        ]
+      ],
+      "max_room_forbidden_fraction": 1.0,
+      "max_overlay_forbidden_fraction": 0.0
+    },
+    {
+      "name": "open_book_magazine_closeup",
+      "image": "samples/geometry_stress/open_book_magazine_closeup.png",
+      "max_overlay_room_lines": 0,
+      "max_light_shadow_lines": 0,
+      "expected_physical_geometry_evidence_quality": "none",
+      "forbidden_regions": [
+        [
+          0,
+          0,
+          900,
+          650
+        ]
+      ],
+      "max_room_forbidden_fraction": 1.0,
+      "max_overlay_forbidden_fraction": 0.0
+    },
+    {
+      "name": "striped_textile_closeup",
+      "image": "samples/geometry_stress/striped_textile_closeup.png",
+      "expect_foreground_texture": true,
+      "max_room_lines": 2,
+      "max_overlay_room_lines": 0,
+      "max_light_shadow_lines": 0,
+      "forbidden_regions": [
+        [
+          0,
+          0,
+          900,
+          650
+        ]
+      ]
+    },
+    {
+      "name": "brick_wall_texture_closeup",
+      "image": "samples/geometry_stress/brick_wall_texture_closeup.png",
+      "expect_foreground_texture": true,
+      "max_room_lines": 0,
+      "max_overlay_room_lines": 0,
+      "max_light_shadow_lines": 0,
+      "forbidden_regions": [
+        [
+          0,
+          0,
+          900,
+          650
+        ]
+      ]
+    },
+    {
+      "name": "outdoor_street_shadow_geometry",
+      "image": "samples/geometry_stress/outdoor_street_shadow_geometry.png",
+      "min_room_lines": 3,
+      "min_long_room_lines": 3,
+      "min_long_overlay_room_lines": 3,
+      "min_light_shadow_lines": 2,
+      "min_long_light_shadow_lines": 2,
+      "min_long_overlay_light_shadow_lines": 2,
+      "forbidden_regions": []
+    },
+    {
+      "name": "article_screenshot_embedded_room",
+      "image": "samples/geometry_stress/article_screenshot_embedded_room.png",
+      "min_room_lines": 5,
+      "min_long_room_lines": 5,
+      "min_long_overlay_room_lines": 4,
+      "min_light_shadow_lines": 0,
+      "max_light_shadow_lines": 0,
+      "require_analysis_roi": true,
+      "forbidden_regions": [
+        [
+          0,
+          0,
+          1200,
+          245
+        ],
+        [
+          0,
+          690,
+          1200,
+          920
+        ]
+      ],
+      "max_overlay_forbidden_fraction": 0.0
+    },
+    {
+      "name": "dark_viewer_screenshot_embedded_room",
+      "image": "samples/geometry_stress/dark_viewer_screenshot_embedded_room.png",
+      "min_room_lines": 5,
+      "min_long_room_lines": 5,
+      "min_long_overlay_room_lines": 4,
+      "min_light_shadow_lines": 0,
+      "max_light_shadow_lines": 0,
+      "require_analysis_roi": true,
+      "forbidden_regions": [
+        [
+          0,
+          0,
+          1200,
+          225
+        ],
+        [
+          0,
+          700,
+          1200,
+          920
+        ]
+      ],
+      "max_overlay_forbidden_fraction": 0.0
+    },
+    {
+      "name": "full_frame_dark_room_with_bright_window",
+      "image": "samples/geometry_stress/full_frame_dark_room_with_bright_window.png",
+      "min_room_lines": 4,
+      "min_long_room_lines": 4,
+      "min_long_overlay_room_lines": 3,
+      "min_light_shadow_lines": 2,
+      "min_long_light_shadow_lines": 2,
+      "min_long_overlay_light_shadow_lines": 2,
+      "max_light_shadow_lines": 2,
+      "require_no_analysis_roi": true,
+      "forbidden_regions": []
+    },
+    {
+      "name": "photo_with_text_overlay_room",
+      "image": "samples/geometry_stress/photo_with_text_overlay_room.png",
+      "min_room_lines": 4,
+      "min_long_room_lines": 4,
+      "min_long_overlay_room_lines": 3,
+      "min_light_shadow_lines": 0,
+      "max_light_shadow_lines": 0,
+      "forbidden_regions": [
+        [
+          245,
+          400,
+          655,
+          552
+        ]
+      ],
+      "max_overlay_forbidden_fraction": 0.0
+    },
+    {
+      "name": "blinds_cast_shadow_room",
+      "image": "samples/geometry_stress/blinds_cast_shadow_room.png",
+      "min_room_lines": 3,
+      "min_long_room_lines": 3,
+      "min_long_overlay_room_lines": 2,
+      "min_light_shadow_lines": 3,
+      "min_long_light_shadow_lines": 3,
+      "min_long_overlay_light_shadow_lines": 3,
+      "forbidden_regions": []
+    },
+    {
+      "name": "soft_fabric_closeup",
+      "image": "samples/geometry_stress/soft_fabric_closeup.png",
+      "max_room_lines": 2,
+      "max_overlay_room_lines": 0,
+      "max_light_shadow_lines": 0,
+      "forbidden_regions": [
+        [
+          0,
+          0,
+          900,
+          650
+        ]
+      ]
+    },
+    {
+      "name": "technical_diagram_slide",
+      "image": "samples/geometry_stress/technical_diagram_slide.png",
+      "expect_diagram_scene": true,
+      "max_room_lines": 0,
+      "max_overlay_room_lines": 0,
+      "max_light_shadow_lines": 0,
+      "forbidden_regions": [
+        [
+          0,
+          0,
+          900,
+          650
+        ]
+      ]
+    },
+    {
+      "name": "mirror_reflection_room",
+      "image": "samples/geometry_stress/mirror_reflection_room.png",
+      "min_room_lines": 3,
+      "min_long_room_lines": 3,
+      "min_long_overlay_room_lines": 3,
+      "min_light_shadow_lines": 0,
+      "max_light_shadow_lines": 0,
+      "forbidden_regions": [
+        [
+          540,
+          112,
+          830,
+          418
+        ]
+      ]
+    },
+    {
+      "name": "beach_natural_texture",
+      "image": "samples/geometry_stress/beach_natural_texture.png",
+      "expect_natural_texture": true,
+      "max_room_lines": 0,
+      "max_overlay_room_lines": 0,
+      "max_light_shadow_lines": 0,
+      "forbidden_regions": []
+    },
+    {
+      "name": "social_screenshot_room",
+      "image": "samples/geometry_stress/social_screenshot_room.png",
+      "min_room_lines": 5,
+      "min_long_room_lines": 5,
+      "min_long_overlay_room_lines": 5,
+      "max_room_lines": 8,
+      "min_light_shadow_lines": 0,
+      "max_light_shadow_lines": 0,
+      "require_analysis_roi": true,
+      "forbidden_regions": [
+        [
+          0,
+          0,
+          900,
+          320
+        ],
+        [
+          0,
+          1100,
+          900,
+          1600
+        ]
+      ]
+    },
+    {
+      "name": "preannotated_social_screenshot_room",
+      "image": "samples/geometry_stress/preannotated_social_screenshot_room.png",
+      "expect_pre_annotated": true,
+      "max_overlay_room_lines": 0,
+      "max_light_shadow_lines": 0,
+      "require_analysis_roi": true,
+      "forbidden_regions": [
+        [
+          0,
+          0,
+          900,
+          320
+        ],
+        [
+          0,
+          1100,
+          900,
+          1600
+        ]
+      ]
+    }
+  ]
+}

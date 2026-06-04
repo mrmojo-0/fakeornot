@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Compile Python sources
+        run: |
+          python -m compileall -q api geo_forensics scripts infer_image.py
+
+      - name: Validate JSON manifests
+        run: |
+          python -m json.tool samples/geometry_stress/manifest.json >/dev/null
+          python -m json.tool samples/vanishing_point_decision/manifest.json >/dev/null
+          python -m json.tool samples/real_geometry_quality_manifest.json >/dev/null

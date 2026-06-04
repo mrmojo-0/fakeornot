@@ -1,0 +1,91 @@
+{
+  "cases": [
+    {
+      "name": "root_1",
+      "image": "1.png",
+      "min_room_lines": 6,
+      "min_long_room_lines": 3,
+      "min_overlay_room_lines": 2,
+      "min_long_overlay_room_lines": 2,
+      "min_overlay_room_coverage_fraction": 0.12,
+      "max_overlay_forbidden_fraction": 0.20,
+      "min_light_shadow_lines": 0,
+      "max_light_shadow_lines": 0,
+      "forbidden_regions": [
+        [260, 300, 1720, 2048]
+      ]
+    },
+    {
+      "name": "root_2",
+      "image": "2.png",
+      "min_room_lines": 0,
+      "min_long_room_lines": 0,
+      "max_overlay_room_lines": 0,
+      "min_light_shadow_lines": 0,
+      "max_light_shadow_lines": 0,
+      "forbidden_regions": [
+        [250, 360, 1660, 2048],
+        [0, 520, 520, 2048]
+      ]
+    },
+    {
+      "name": "root_3",
+      "image": "3.png",
+      "min_room_lines": 5,
+      "min_long_room_lines": 1,
+      "min_overlay_room_lines": 2,
+      "min_long_overlay_room_lines": 2,
+      "min_overlay_room_coverage_fraction": 0.35,
+      "max_overlay_forbidden_fraction": 0.20,
+      "min_light_shadow_lines": 1,
+      "min_long_light_shadow_lines": 1,
+      "forbidden_regions": [
+        [0, 300, 620, 1920],
+        [300, 300, 1880, 1920]
+      ]
+    },
+    {
+      "name": "root_11",
+      "image": "11.jpg",
+      "min_room_lines": 2,
+      "min_long_room_lines": 1,
+      "min_overlay_room_lines": 2,
+      "max_overlay_room_lines": 2,
+      "min_long_overlay_room_lines": 2,
+      "min_overlay_room_coverage_fraction": 0.25,
+      "expected_room_evidence_quality": "weak",
+      "expected_physical_geometry_evidence_quality": "weak",
+      "max_overlay_forbidden_fraction": 0.20,
+      "min_light_shadow_lines": 0,
+      "max_light_shadow_lines": 0,
+      "forbidden_regions": [
+        [300, 120, 1110, 1254],
+        [120, 250, 1110, 1254],
+        [0, 640, 1254, 1254]
+      ],
+      "required_overlay_line_regions": [
+        {
+          "box": [0, 220, 285, 300],
+          "min_count": 1,
+          "max_count": 1,
+          "min_line_length": 120
+        }
+      ]
+    },
+    {
+      "name": "root_22",
+      "image": "22.jpg",
+      "min_room_lines": 2,
+      "min_long_room_lines": 2,
+      "max_overlay_room_lines": 0,
+      "min_light_shadow_lines": 1,
+      "min_long_light_shadow_lines": 1,
+      "min_long_overlay_light_shadow_lines": 1,
+      "min_overlay_light_shadow_coverage_fraction": 0.005,
+      "forbidden_regions": [
+        [0, 0, 1110, 1110],
+        [360, 780, 980, 1254]
+      ]
+    }
+  ]
+}
